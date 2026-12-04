@@ -1,4 +1,3 @@
-properties([parameters([string(defaultValue: '4111111111111111', name: 'CAR_NUMBER')])])
 node('dev')
 {
    stage('Get GIT repository')
@@ -12,6 +11,7 @@ node('dev')
     sh 'mvn test'
    }
    stage('Execute program'){
+    def CAR_NUMBER = input 'Ingrese el numero de tarjeta'
     echo 'Executing then Java program'
     sh "mvn exec:java -Dexec.mainClass='com.apasoft.CardProcessor' -Dexec.args='${CAR_NUMBER}'"
     stash includes: 'target/**', name: 'target-jar1'
