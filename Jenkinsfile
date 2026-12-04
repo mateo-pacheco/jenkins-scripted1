@@ -1,5 +1,11 @@
 node('dev')
 {
+   def CAR_NUMBER = input message: 'Ingrese el numero', parameters: [string(defaultValue: '4111111111111111', name: 'CAR_NUMBER')]
+   stage('Check card') {
+      if (CAR_NUMBER.length() != 16) {
+         error 'Numero incorrecto debe ser 16 digitos'
+      }
+   }
    stage('Get GIT repository')
    {
     git branch: 'main', url: 'https://github.com/ApasoftTraining/jenkins-scripted1.git'
@@ -11,7 +17,6 @@ node('dev')
     sh 'mvn test'
    }
    stage('Execute program'){
-    def CAR_NUMBER = input message: 'Ingrese el numero', parameters: [string(defaultValue: '4111111111111111', name: 'CAR_NUMBER')]
     echo 'Executing then Java program'
     sh "mvn exec:java -Dexec.mainClass='com.apasoft.CardProcessor' -Dexec.args='${CAR_NUMBER}'"
     stash includes: 'target/**', name: 'target-jar1'
